@@ -6,6 +6,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { siteConfig } from "@/content/site";
 import { ease } from "@/lib/motion";
+import { GlassSurface } from "@/components/reactbits/GlassSurface";
+import { ShinyText } from "@/components/reactbits/ShinyText";
 
 const navLinks = [
   { href: "/", label: "HOME" },
@@ -45,26 +47,29 @@ export function Navigation() {
       <header
         style={{ zIndex: 1000 }}
         className={`fixed top-0 left-0 right-0 transition-all duration-300 pointer-events-auto ${
-          scrolled ? "bg-(--background)/95 backdrop-blur-md border-b border-(--border)" : "bg-transparent"
+          scrolled
+            ? "bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+            : "bg-transparent"
         }`}
       >
         <nav
-          className="w-full px-4 md:px-5 py-3 md:py-3.5"
+          className="w-full px-4 md:px-6 py-3 md:py-3.5"
           aria-label="Navigasi Utama"
         >
-          {/* Desktop Layout: logo left, expandable menu centre, year + CV right (setara) */}
+          {/* Desktop Layout: logo left, React Bits frosted expandable menu centre, year + CV inline right */}
           <div className="hidden md:grid grid-cols-3 items-center w-full">
             <Link
               href="/"
-              className="pointer-events-auto justify-self-start py-1"
+              className="pointer-events-auto justify-self-start py-1 group flex items-center gap-2"
               aria-label="Adit — Beranda"
             >
-              <span className="font-display text-lg md:text-xl tracking-[0.04em] text-(--foreground) hover:text-(--muted-light) transition-colors">
+              <span className="font-display text-lg md:text-xl tracking-[0.04em] text-(--foreground) group-hover:text-[#c7a974] transition-colors">
                 ADIT
               </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c7a974] opacity-75 group-hover:scale-125 transition-transform" />
             </Link>
 
-            {/* Expandable Menu: Compact single line at top, slides down on scroll/hover */}
+            {/* Expandable Menu: Compact single pill at top, expands smoothly on scroll/hover */}
             <div
               className="justify-self-center pointer-events-auto"
               onMouseEnter={() => setIsHovered(true)}
@@ -76,67 +81,75 @@ export function Navigation() {
                     key="compact"
                     type="button"
                     onClick={() => setIsHovered((v) => !v)}
-                    className="flex items-center gap-2 text-metadata text-(--foreground) hover:text-(--muted-light) transition-colors cursor-pointer py-1 px-2.5 rounded-sm"
+                    className="cursor-pointer"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.18 }}
                     aria-label="Buka menu navigasi"
                   >
-                    <span aria-hidden="true" className="w-1.5 h-1.5 bg-(--foreground)" />
-                    <span className="font-medium tracking-[0.2em]">{activeLink.label}</span>
-                    <span className="text-[9px] text-(--muted) opacity-60">▾</span>
+                    <GlassSurface className="flex items-center gap-2 px-3.5 py-1.5 hover:border-[#c7a974]/40">
+                      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#c7a974]" />
+                      <span className="text-metadata text-(--foreground) font-medium tracking-[0.2em]">
+                        {activeLink.label}
+                      </span>
+                      <span className="text-[9px] text-(--muted) opacity-70">▾</span>
+                    </GlassSurface>
                   </motion.button>
                 ) : (
-                  <motion.ul
+                  <motion.div
                     key="expanded"
-                    className="flex flex-col gap-1 py-0.5"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.18, ease: ease.expo }}
                   >
-                    {navLinks.map((link) => {
-                      const isActive =
-                        link.href === "/"
-                          ? pathname === "/"
-                          : pathname.startsWith(link.href);
-                      return (
-                        <li key={link.href} className="flex items-center gap-2">
-                          <span
-                            aria-hidden="true"
-                            className={`w-1.5 h-1.5 bg-(--foreground) transition-opacity ${
-                              isActive ? "opacity-100" : "opacity-0"
-                            }`}
-                          />
-                          <Link
-                            href={link.href}
-                            aria-current={isActive ? "page" : undefined}
-                            className={`text-metadata tracking-[0.2em] transition-colors hover:text-(--foreground) py-0.5 ${
-                              isActive ? "text-(--foreground) font-medium" : "text-(--muted)"
-                            }`}
-                          >
-                            {link.label}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </motion.ul>
+                    <ul className="flex flex-col gap-1 py-0.5 bg-transparent">
+                      {navLinks.map((link) => {
+                        const isActive =
+                          link.href === "/"
+                            ? pathname === "/"
+                            : pathname.startsWith(link.href);
+                        return (
+                          <li key={link.href} className="flex items-center gap-2">
+                            <span
+                              aria-hidden="true"
+                              className={`w-1.5 h-1.5 rounded-full bg-[#c7a974] transition-opacity ${
+                                isActive ? "opacity-100" : "opacity-0"
+                              }`}
+                            />
+                            <Link
+                              href={link.href}
+                              aria-current={isActive ? "page" : undefined}
+                              className={`text-metadata tracking-[0.2em] transition-colors hover:text-(--foreground) py-0.5 ${
+                                isActive ? "text-(--foreground) font-medium" : "text-(--muted)"
+                              }`}
+                            >
+                              {link.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
             {/* Right: [2026] and CV on the same line (setara) */}
             <div className="flex items-center gap-3.5 justify-self-end py-1">
-              <span className="text-metadata text-(--foreground) tracking-[0.15em]">
-                [{siteConfig.year}]
-              </span>
-              <span className="text-(--border) text-xs" aria-hidden="true">·</span>
+              <ShinyText
+                tone="gold"
+                speed={5}
+                className="text-metadata tracking-[0.15em]"
+                text={`[${siteConfig.year}]`}
+              />
+              <span className="text-white/20 text-xs" aria-hidden="true">·</span>
               <a
                 href="/CVAdit.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-metadata pointer-events-auto text-(--muted-light) hover:text-(--foreground) transition-colors link-underline tracking-[0.15em]"
+                className="text-metadata pointer-events-auto text-(--muted-light) hover:text-[#c7a974] transition-colors link-underline tracking-[0.15em]"
                 aria-label="Lihat CV Fransisco Aditya Widiyanto"
               >
                 CV ↗
@@ -148,21 +161,22 @@ export function Navigation() {
           <div className="flex md:hidden items-center justify-between">
             <Link
               href="/"
-              className="flex flex-col leading-none"
+              className="flex items-center gap-2 leading-none"
               aria-label="Adit — Beranda"
             >
-              <span className="text-metadata font-body font-medium tracking-[0.3em]">
+              <span className="font-display text-base tracking-[0.06em] text-(--foreground)">
                 ADIT
               </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c7a974]" />
             </Link>
 
             <button
-              className="text-metadata text-(--muted) hover:text-(--foreground) transition-colors p-2 -mr-2 cursor-pointer"
+              className="text-metadata text-(--foreground) border border-white/15 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full hover:border-[#c7a974]/60 transition-colors cursor-pointer"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
             >
-              {menuOpen ? "TUTUP" : "MENU"}
+              {menuOpen ? "TUTUP ✕" : `${activeLink.label} ▾`}
             </button>
           </div>
         </nav>
@@ -173,7 +187,7 @@ export function Navigation() {
         {menuOpen && (
           <motion.div
             style={{ zIndex: 999 }}
-            className="fixed inset-0 bg-(--background) flex flex-col justify-center"
+            className="fixed inset-0 bg-[#0a0a0a]/95 backdrop-blur-2xl flex flex-col justify-center"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -181,32 +195,37 @@ export function Navigation() {
           >
             <nav className="container-editorial" aria-label="Navigasi Mobile">
               <ul className="flex flex-col gap-2">
-                {navLinks.map((link, i) => (
-                  <motion.li
-                    key={link.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: i * 0.06,
-                      duration: 0.3,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                  >
-                    <Link
-                      href={link.href}
-                      className={`text-display-lg block py-3 border-b border-(--border) transition-colors ${
-                        pathname === link.href
-                          ? "text-(--foreground)"
-                          : "text-(--muted) hover:text-(--foreground)"
-                      }`}
+                {navLinks.map((link, i) => {
+                  const isActive =
+                    link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+                  return (
+                    <motion.li
+                      key={link.href}
+                      initial={{ opacity: 0, x: -24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        delay: i * 0.06,
+                        duration: 0.3,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
                     >
-                      {link.label}
-                    </Link>
-                  </motion.li>
-                ))}
+                      <Link
+                        href={link.href}
+                        className={`text-display-lg font-display flex items-baseline justify-between py-4 border-b border-white/10 transition-colors ${
+                          isActive
+                            ? "text-[#c7a974]"
+                            : "text-(--foreground) hover:text-[#c7a974]"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <span className="text-metadata text-(--muted)">0{i + 1}</span>
+                      </Link>
+                    </motion.li>
+                  );
+                })}
               </ul>
 
-              <div className="mt-12 flex flex-wrap gap-6 items-center">
+              <div className="mt-10 flex flex-wrap gap-4 items-center">
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="text-metadata text-(--muted) hover:text-(--foreground) transition-colors"
@@ -222,16 +241,43 @@ export function Navigation() {
                   GITHUB
                 </a>
                 <a
-                  href="/CVAdit.pdf"
+                  href={siteConfig.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-metadata text-(--muted) hover:text-(--foreground) transition-colors"
+                >
+                  LINKEDIN
+                </a>
+                <a
+                  href={siteConfig.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-metadata text-(--muted) hover:text-(--foreground) transition-colors"
+                >
+                  INSTAGRAM
+                </a>
+                <a
+                  href={siteConfig.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-metadata text-(--muted) hover:text-(--foreground) transition-colors"
+                >
+                  TIKTOK
+                </a>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="/CVAdit.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-metadata text-(--foreground) border border-white/20 px-4 py-2 rounded-full"
                 >
                   LIHAT CV ↗
                 </a>
                 <a
                   href="/api/download-cv"
-                  className="text-metadata text-[#c7a974] hover:text-(--foreground) transition-colors border border-[#c7a974]/40 px-3 py-1"
+                  className="text-metadata text-[#0a0a0a] bg-[#c7a974] px-4 py-2 rounded-full font-medium"
                 >
                   UNDUH CV ↓
                 </a>

@@ -2,6 +2,12 @@ export type ProjectType = "WEB" | "MOBILE" | "GAME" | "SYSTEM";
 export type ProjectStatus = "LIVE" | "IN DEVELOPMENT" | "COMPLETED" | "ARCHIVED";
 export type ProjectContext = "Personal" | "Client" | "Bangkit Capstone" | "Academic" | "Enterprise";
 
+export type ProjectVideo = {
+  title: string;
+  subtitle: string;
+  src: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -22,6 +28,7 @@ export type Project = {
   image: string;
   thumbnail?: string;
   gallery?: string[];
+  videos?: ProjectVideo[];
   featured?: boolean;
   casestudy?: boolean;
   href?: string;
@@ -233,6 +240,18 @@ export const projects: Project[] = [
     image: "/projects/AndroApp/ScannerKalori.webp",
     thumbnail: "/projects/AndroApp/ScannerKalori.webp",
     gallery: ["/projects/AndroApp/ScannerKalori.webp"],
+    videos: [
+      {
+        title: "Calorie Scanner ML Demo",
+        subtitle: "Inferensi on-device TensorFlow Lite untuk klasifikasi makanan & estimasi kalori instan.",
+        src: "/projects/AndroApp/ProjekAndroid1.mp4",
+      },
+      {
+        title: "Cancer Screening Android App",
+        subtitle: "Aplikasi deteksi medis Android dengan integrasi REST API dataset klinis.",
+        src: "/projects/AndroApp/projekKankerAndroid.mp4",
+      },
+    ],
     featured: true,
     casestudy: false,
     impact: "Capstone project Bangkit Academy 2024 — aplikasi ML mobile yang memproses klasifikasi makanan secara real-time untuk membantu pengguna memantau kalori harian.",

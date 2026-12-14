@@ -1,13 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, Space_Mono, Noto_Sans_Javanese } from "next/font/google";
+import {
+  Anton,
+  Inter,
+  Space_Mono,
+  Noto_Sans_Javanese,
+  Playfair_Display,
+} from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/components/navigation/Navigation";
 import { CustomCursor } from "@/components/cursor/CustomCursor";
 import { LenisProvider } from "@/components/motion/LenisProvider";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { ClickSpark } from "@/components/reactbits/ClickSpark";
 import { siteConfig } from "@/content/site";
 
-/* Typography system — Display / Body / Meta / Accent */
+/* Typography system — Display / Body / Meta / Accent / Javanese */
 const fontDisplay = Anton({
   weight: "400",
   subsets: ["latin"],
@@ -23,6 +30,13 @@ const fontMeta = Space_Mono({
   weight: ["400", "700"],
   subsets: ["latin"],
   variable: "--font-space-mono",
+  display: "swap",
+});
+const fontAccent = Playfair_Display({
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-playfair",
   display: "swap",
 });
 const fontJavanese = Noto_Sans_Javanese({
@@ -90,7 +104,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`overflow-x-hidden ${fontDisplay.variable} ${fontBody.variable} ${fontMeta.variable} ${fontJavanese.variable}`}
+      className={`overflow-x-hidden ${fontDisplay.variable} ${fontBody.variable} ${fontMeta.variable} ${fontAccent.variable} ${fontJavanese.variable}`}
     >
       <head>
         {/* Structured data */}
@@ -125,18 +139,21 @@ export default function RootLayout({
 
         {/* Film grain overlay */}
         <div className="film-grain" aria-hidden="true" />
-        
+
         {/* Smooth scroll — single global instance */}
         <LenisProvider />
 
         {/* Custom cursor — desktop only, client component */}
         <CustomCursor />
 
-        {/* Navigation */}
-        <Navigation />
+        {/* Global React Bits ClickSpark micro-interaction */}
+        <ClickSpark sparkColor="#c7a974" sparkSize={11} sparkRadius={22} sparkCount={8}>
+          {/* Navigation */}
+          <Navigation />
 
-        {/* Main content */}
-        <main id="main">{children}</main>
+          {/* Main content */}
+          <main id="main">{children}</main>
+        </ClickSpark>
       </body>
     </html>
   );

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
-type CursorState = "default" | "hover" | "view" | "open";
+type CursorState = "default" | "hover" | "view" | "open" | "play";
 
 export function CustomCursor() {
   const [state, setState] = useState<CursorState>("default");
@@ -37,11 +37,13 @@ export function CustomCursor() {
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+      const playItem = target.closest("[data-cursor='play']");
       const openItem = target.closest("[data-cursor='open']");
       const projectItem = target.closest("[data-cursor='view']");
       const link = target.closest("a, button");
 
-      if (openItem) setState("open");
+      if (playItem) setState("play");
+      else if (openItem) setState("open");
       else if (projectItem) setState("view");
       else if (link) setState("hover");
       else setState("default");
@@ -62,13 +64,13 @@ export function CustomCursor() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Don't render on SSR
   if (!mounted) return null;
 
-  const isExpanded = state === "view" || state === "open";
-  const label = state === "view" ? "VIEW" : state === "open" ? "OPEN" : null;
+  const isExpanded = state === "view" || state === "open" || state === "play";
+  const label =
+    state === "play" ? "PLAY ▶" : state === "view" ? "VIEW" : state === "open" ? "OPEN" : null;
 
-  const size = isExpanded ? 72 : state === "hover" ? 22 : 12;
+  const size = isExpanded ? 74 : state === "hover" ? 24 : 11;
   const offset = -size / 2;
 
   return (
@@ -82,10 +84,11 @@ export function CustomCursor() {
       aria-hidden
     >
       <motion.div
-        className="relative flex items-center justify-center rounded-full"
+        className="relative flex items-center justify-center rounded-full backdrop-blur-[2px]"
         style={{
-          backgroundColor: isExpanded ? "transparent" : "var(--foreground)",
-          border: isExpanded ? "1.5px solid var(--foreground)" : "none",
+          backgroundColor: isExpanded ? "rgba(10,10,10,0.65)" : "var(--foreground)",
+          border: isExpanded ? "1.5px solid #c7a974" : "none",
+          boxShadow: isExpanded ? "0 0 24px rgba(199,169,116,0.35)" : "none",
         }}
         animate={{
           width: size,
@@ -99,8 +102,7 @@ export function CustomCursor() {
       >
         {label && (
           <motion.span
-            className="text-[9px] font-body font-medium tracking-widest uppercase whitespace-nowrap select-none"
-            style={{ color: "var(--foreground)" }}
+            className="text-[9px] font-mono font-medium tracking-widest uppercase whitespace-nowrap select-none text-[#c7a974]"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
