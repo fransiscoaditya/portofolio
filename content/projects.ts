@@ -39,6 +39,41 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "statictistik",
+    title: "STATICTISTIK — SQL STUDIO",
+    shortTitle: "StaticTistik",
+    year: "2026",
+    category: "BI & SQL DASHBOARD STUDIO",
+    type: "SYSTEM",
+    status: "LIVE",
+    projectContext: "Personal",
+    role: ["FULL-STACK DEVELOPER", "SYSTEM ARCHITECT"],
+    shortDescription:
+      "Lightweight BI & SQL dashboard studio with AI SQL suggestions, multi-workspace credit ledger, and interactive chart/table widgets.",
+    description:
+      "StaticTistik (SQL Studio) adalah platform Business Intelligence & SQL Dashboard Studio berbasis cloud untuk mengelola sumber data eksternal maupun unggahan CSV, menjalankan query di SQL Studio dengan bantuan AI SQL Suggestion, serta menyusun dashboard analitik interaktif (tabel dan grafik batang) secara terpusat dalam arsitektur multi-workspace.",
+    challenge:
+      "Menyediakan studio analitik dan eksekusi SQL yang ringan namun aman untuk multi-workspace, lengkap dengan isolasi akses jaringan eksternal serta tata kelola penggunaan AI berbasis kredit yang transparan.",
+    approach:
+      "Membangun arsitektur modular monolith berbasis Next.js dengan proteksi SSRF Private-IP Guard untuk koneksi database eksternal, sistem cache dashboard (TTL 300s), serta pencatatan kredit append-only double-entry ledger (Credit, Hold, Release, Debit) yang terhubung ke dual AI gateway.",
+    result:
+      "Platform BI & SQL Studio yang berjalan live di cloud dengan manajemen workspace, pembuat widget tabel dan visualisasi grafik, fitur Share & Embed dashboard, serta pelacakan kredit AI secara real-time.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "SQL", "AI Gateway"],
+    image: "/projects/statictistik/cover.png",
+    thumbnail: "/projects/statictistik/cover.png",
+    gallery: [
+      "/projects/statictistik/cover.png",
+      "/projects/statictistik/gallery-01.png",
+    ],
+    featured: true,
+    casestudy: true,
+    impact:
+      "Memudahkan analisis dataset, eksekusi query SQL berbantuan AI, serta penyajian dashboard interaktif (Share & Embed) dengan kontrol biaya dan keamanan SSRF tingkat produksi.",
+    href: "https://statictistik.netlify.app/",
+    githubUrl: "https://github.com/fransiscoaditya",
+    color: "#0b0d10",
+  },
+  {
     slug: "rats-game",
     title: "RATS GAME",
     shortTitle: "Rats Game",

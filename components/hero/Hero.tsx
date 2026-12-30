@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 import { javanese } from "@/content/javanese";
+import { projects } from "@/content/projects";
 import { PageHero } from "@/components/hero/PageHero";
 import { Aurora } from "@/components/reactbits/Aurora";
 import { BlurText } from "@/components/reactbits/BlurText";
@@ -21,11 +22,11 @@ const credibilityBento: MagicBentoItem[] = [
     id: "systems",
     label: "01 · PRODUCTION SYSTEMS",
     accent: "LIVE & CLIENT",
-    metric: <CountUp to={7} padZero={2} duration={1.4} />,
+    metric: <CountUp to={projects.length} padZero={2} duration={1.4} />,
     title: "Real-World Software",
     description:
-      "Aplikasi web modern, sistem manajemen gudang enterprise (WMS), platform pembelajaran, company profile, game web real-time, hingga aplikasi Android ML.",
-    tags: ["Next.js", "Laravel", "Kotlin", "Flutter"],
+      "BI & SQL Dashboard Studio, sistem manajemen gudang enterprise (WMS), platform pembelajaran & kolaborasi, company profile, game web real-time, hingga aplikasi Android ML.",
+    tags: ["Next.js", "Laravel", "Kotlin", "SQL"],
   },
   {
     id: "academic",

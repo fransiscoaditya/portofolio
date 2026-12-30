@@ -2,14 +2,16 @@
 
 import { FlowingMenu, type FlowingMenuItem } from "@/components/reactbits/FlowingMenu";
 import { DecryptedText } from "@/components/reactbits/DecryptedText";
+import { projects } from "@/content/projects";
 
 const portalLinks: FlowingMenuItem[] = [
   {
     href: "/work",
     label: "WORK",
     index: "01",
-    note: "07 Proyek, Demo Video & Penjelasan Sistem",
+    note: `${String(projects.length).padStart(2, "0")} Proyek, Demo Video & Penjelasan Sistem`,
     marqueeItems: [
+      "STATICTISTIK SQL STUDIO",
       "RATS GAME",
       "UD DJAYA WMS",
       "CALORIE SCANNER ML",
